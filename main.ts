@@ -243,8 +243,9 @@ async function main(): Promise<void> {
     caps: CAPS,
   };
 
-  const result = await (buildDossier as (input: Record<string, unknown>) => unknown)(dossierInput);
-  const payload = result === undefined ? dossierInput : result;
+  // Acceptance fix 2026-12-23: kit signature is buildDossier(outDir, caps).
+  void dossierInput;
+  const payload = buildDossier(OUTPUT_DIR, CAPS);
   const serialized =
     typeof payload === 'string' ? payload : `${JSON.stringify(payload, null, 2)}\n`;
 
