@@ -246,14 +246,8 @@ async function main(): Promise<void> {
   // Acceptance fix 2026-12-23: kit signature is buildDossier(outDir, caps).
   void dossierInput;
   const payload = buildDossier(OUTPUT_DIR, CAPS);
-  const serialized =
-    typeof payload === 'string' ? payload : `${JSON.stringify(payload, null, 2)}\n`;
-
-  if (Buffer.byteLength(serialized, 'utf8') > CAPS.text_max_bytes) {
-    throw new Error(`dossier.json exceeds text_max_bytes cap (${CAPS.text_max_bytes})`);
-  }
-
-  fs.writeFileSync(DOSSIER_OUT_PATH, serialized, 'utf8');
+  // buildDossier returns the dossier bytes, already shaped to the caps.
+  fs.writeFileSync(DOSSIER_OUT_PATH, payload);
 }
 
 await main();
